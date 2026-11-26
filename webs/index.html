@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miguel Andara · Portafolio web</title>
+<meta name="description" content="Catálogos, landings y páginas que llevan a tus clientes directo a tu WhatsApp. Portafolio web de Miguel Andara, Santiago de Chile.">
+<meta property="og:title" content="Miguel Andara · Portafolio web">
+<meta property="og:description" content="Catálogos, landings y páginas que llevan a tus clientes directo a tu WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://contentflowconsulting.github.io/Landings/webs/img/basicos-prendas.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Misma hoja de contacto que el portafolio de edición: fondo gris frío, piezas como capturas de pantalla, un acento rojo. */
+  --paper:#eceef1;
+  --card:#ffffff;
+  --ink:#15171c;
+  --muted:#5b616c;
+  --line:#d5d9df;
+  --rec:#e5322d;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.rec{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rec::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec)}
+h1{font-family:var(--display);font-stretch:78%;font-weight:850;font-size:clamp(44px,8vw,88px);line-height:.92;letter-spacing:-.01em;margin:14px 0 0;text-wrap:balance;text-transform:uppercase}
+.role{font-family:var(--display);font-stretch:90%;font-weight:600;font-size:clamp(18px,2.4vw,24px);margin:12px 0 0}
+.intro{max-width:60ch;color:var(--muted);margin:18px 0 0}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--ink);font-weight:600;font-size:14px;text-decoration:none;background:transparent}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,.web a:focus-visible{outline:3px solid var(--rec);outline-offset:3px}
+.mail{font-size:14px;color:var(--muted);margin-top:8px;text-align:right}
+
+section{padding:40px 0 8px}
+.sechead{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+h2{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:28px;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.sechead p{margin:0;color:var(--muted);font-size:15px;max-width:60ch}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.web{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.frame{position:relative;display:block;aspect-ratio:16/10;background:#000;overflow:hidden;border-bottom:1px solid var(--line)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .35s ease}
+.web a.frame:hover img{transform:scale(1.03)}
+.open{position:absolute;inset:auto auto 12px 12px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 9px;border-radius:999px;background:rgba(10,10,12,.72);color:#fff;font-size:13px;font-weight:600}
+.open svg{width:13px;height:13px}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.client{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h3{font-family:var(--display);font-stretch:88%;font-weight:750;font-size:19px;line-height:1.15;margin:0;text-wrap:balance}
+.desc{margin:0;font-size:14.5px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--paper);color:var(--ink)}
+
+/* Proyecto de cliente destacado: captura grande a la izquierda, texto a la derecha */
+.feature{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+.feature .shot{border-bottom:0;border-right:1px solid var(--line)}
+.feature .body{padding:22px 22px 24px;gap:10px}
+.feature h3{font-size:24px}
+.feature .desc{font-size:15px}
+
+.stack{display:grid;gap:20px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tag.demo{background:#fdecc8;color:#6b4500}
+.since{margin:28px 0 0;padding:18px 20px;border:1px dashed var(--line);border-radius:14px;background:rgba(255,255,255,.5)}
+.since b{display:block;font-family:var(--display);font-stretch:88%;font-size:17px;font-weight:750;margin-bottom:4px}
+.since p{margin:0;font-size:15px;color:var(--muted);max-width:75ch}
+
+.skills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.skills li{border-top:3px solid var(--ink);padding-top:10px}
+.skills b{display:block;font-family:var(--display);font-stretch:88%;font-size:17px;font-weight:750}
+.skills span{font-size:14px;color:var(--muted)}
+
+footer{padding:40px 0 56px;margin-top:40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feature{grid-template-columns:1fr}
+  .feature .shot{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .grid.two{grid-template-columns:1fr}
+  header{padding-top:32px}
+  .mail{text-align:left}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .body{padding:12px 14px 16px}
+  .feature .body{padding:14px 16px 18px}
+  h3{font-size:18px}
+  .feature h3{font-size:21px}
+  .desc{font-size:14px}
+}
+@media (max-width:400px){.skills{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.frame img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <span class="rec">Portafolio web · Santiago, Chile</span>
+        <h1>Miguel Andara</h1>
+        <p class="role">Catálogos, landings y páginas para negocios</p>
+        <p class="intro">Diseño y publico páginas simples que se ven bien en el celular y llevan a tus clientes directo a tu WhatsApp. Todas están publicadas: toca cualquiera para abrirla.</p>
+      </div>
+      <div>
+        <div class="contact">
+          <a class="btn solid" href="https://wa.me/56930333013">Escríbeme</a>
+          <a class="btn" href="https://www.instagram.com/miguelandaram/">Instagram</a>
+          <a class="btn" href="https://www.linkedin.com/in/miguelandara">LinkedIn</a>
+        </div>
+        <p class="mail">miguelandaram@gmail.com</p>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="tiendas">
+    <div class="sechead">
+      <h2 id="tiendas">Tiendas y catálogos</h2>
+      <p>Publicadas y en uso por cada negocio.</p>
+    </div>
+    <div class="stack">
+    <article class="web feature">
+      <a class="frame shot" href="https://basicosstore.netlify.app/" aria-label="Abrir Tienda con carrito y pedido por WhatsApp">
+        <img src="img/basicos-prendas.jpg" alt="Tienda Basicos Store con tarjetas de prendas, precios por cantidad, colores, tallas y botón Agregar al pedido" loading="lazy">
+        <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+      </a>
+      <div class="body">
+        <span class="client">Basicos Store · tienda de ropa básica</span>
+        <h3>Tienda con carrito y pedido por WhatsApp</h3>
+        <p class="desc">Cada prenda con sus colores, tallas y precios por cantidad. El cliente arma su pedido en el carrito y, al enviarlo, se abre WhatsApp con el pedido listo para confirmar.</p>
+        <p class="desc">La armamos en vivo junto al dueño, en una sesión de trabajo.</p>
+        <div class="tags"><span class="tag">Tienda</span><span class="tag">Carrito</span><span class="tag">Pedido a WhatsApp</span><span class="tag">Diseño para celular</span></div>
+      </div>
+    </article>
+    <article class="web feature">
+      <a class="frame shot" href="https://asimpropiedadessantiago.github.io/CATALOGO-NOVIEMBRE-2026/#propiedades" aria-label="Abrir Catálogo de propiedades del mes">
+        <img src="img/asim-tarjetas.jpg" alt="Tarjetas de propiedades del catálogo de ASIM con foto, precio, detalle y botón rojo Agendar visita" loading="lazy">
+        <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+      </a>
+      <div class="body">
+        <span class="client">ASIM Propiedades · corredora de propiedades</span>
+        <h3>Catálogo de propiedades del mes</h3>
+        <p class="desc">Cada propiedad es una tarjeta con foto, precio y detalle. Se filtra por arriendo, venta y comuna, y cada tarjeta tiene su botón para agendar la visita por WhatsApp.</p>
+        <div class="tags"><span class="tag">Catálogo</span><span class="tag">Filtros</span><span class="tag">Botón a WhatsApp</span><span class="tag">Diseño para celular</span></div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="landings">
+    <div class="sechead">
+      <h2 id="landings">Landings y páginas</h2>
+      <p>De venta, de contenido y de diseño.</p>
+    </div>
+    <div class="grid two">
+      <article class="web">
+        <a class="frame" href="https://contentflowconsulting.github.io/Landings/" aria-label="Abrir Landing de venta">
+          <img src="img/landing.jpg" alt="Landing de Client System con el título Instala un sistema de clientes predecible y un video" loading="lazy">
+          <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+        </a>
+        <div class="body">
+          <span class="client">Client System · programa de acompañamiento</span>
+          <h3>Landing de venta</h3>
+          <p class="desc">Página de venta con video, las fases del programa, lo que incluye y un botón para aplicar.</p>
+          <div class="tags"><span class="tag">Textos de venta</span><span class="tag">Video</span></div>
+        </div>
+      </article>
+      <article class="web">
+        <a class="frame" href="https://asimpropiedadessantiago.github.io/recorridos-dorados/" aria-label="Abrir Landing de viajes">
+          <img src="img/recorridos-dorados.jpg" alt="Portada de Recorridos Dorados con Machu Picchu de fondo y botón Agendar una visita" loading="lazy">
+          <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+        </a>
+        <div class="body">
+          <span class="client">Recorridos Dorados · viajes a Cusco</span>
+          <h3>Landing de viajes</h3>
+          <p class="desc">Portada a pantalla completa, itinerario, galería, preguntas frecuentes y botón para agendar por WhatsApp.</p>
+          <div class="tags"><span class="tag demo">Concepto de diseño</span><span class="tag">Diseño</span><span class="tag">Botón a WhatsApp</span></div>
+        </div>
+      </article>
+      <article class="web">
+        <a class="frame" href="https://contentflowconsulting.github.io/Landings/recursos.html" aria-label="Abrir Biblioteca de recursos">
+          <img src="img/biblioteca.jpg" alt="Biblioteca de recursos Client System con la lista de recursos y sus botones Ver recurso" loading="lazy">
+          <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+        </a>
+        <div class="body">
+          <span class="client">Punto de Inflexión</span>
+          <h3>Biblioteca de recursos</h3>
+          <p class="desc">Una lista ordenada de guías, plantillas y herramientas, cada una con su descripción corta y su botón de acceso.</p>
+          <div class="tags"><span class="tag">Diseño</span><span class="tag">Textos</span></div>
+        </div>
+      </article>
+      <article class="web">
+        <a class="frame" href="https://contentflowconsulting.github.io/Landings/portafolio/" aria-label="Abrir Portafolio de edición">
+          <img src="img/portafolio-edicion.jpg" alt="Portafolio de edición con cuatro reels de clientes en tarjetas verticales" loading="lazy">
+          <span class="open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Abrir web</span>
+        </a>
+        <div class="body">
+          <span class="client">Miguel Andara</span>
+          <h3>Portafolio de edición</h3>
+          <p class="desc">Galería de reels en tarjetas que abren cada pieza directo en Instagram, con botón para escribirme por WhatsApp.</p>
+          <div class="tags"><span class="tag">Galería</span><span class="tag">Botón a WhatsApp</span></div>
+        </div>
+      </article>
+    </div>
+    <div class="since">
+      <b>Desde antes</b>
+      <p>Empecé haciendo páginas en Webnode y WordPress. Mi primera tienda la armé en WordPress con WooCommerce, para Sensei Rabbit, una tienda de manga.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="hago">
+    <div class="sechead"><h2 id="hago">Qué hago en cada web</h2></div>
+    <ul class="skills">
+      <li><b>Diseño para celular</b><span>Pensada para verse bien donde la abren tus clientes.</span></li>
+      <li><b>Botón a WhatsApp</b><span>El cliente te escribe con el mensaje ya armado.</span></li>
+      <li><b>Orden y filtros</b><span>Categorías para encontrar rápido lo que buscan.</span></li>
+      <li><b>Textos claros</b><span>Lo justo para entender y decidir.</span></li>
+      <li><b>Publicación</b><span>Online con su link, lista para compartir.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Miguel Andara · miguelandaram@gmail.com</span>
+    <span>Actualizado en noviembre de 2026</span>
+  </footer>
+</div>
+</body>
+</html>
